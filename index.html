@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ImageProgress - 图像处理工具</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 左侧图像显示区域 -->
+        <div class="image-area">
+            <div class="toolbar">
+                <button id="btn-import" class="btn primary">导入图像</button>
+                <button id="btn-export" class="btn">导出图像</button>
+                <button id="btn-reset" class="btn">重置</button>
+            </div>
+            <div class="canvas-container" id="canvas-container">
+                <div class="canvas-wrapper">
+                    <canvas id="main-canvas"></canvas>
+                    <div id="crop-overlay" class="crop-overlay hidden">
+                        <div class="crop-selection"></div>
+                        <div class="resize-handle nw"></div>
+                        <div class="resize-handle ne"></div>
+                        <div class="resize-handle sw"></div>
+                        <div class="resize-handle se"></div>
+                        <div class="resize-handle n"></div>
+                        <div class="resize-handle s"></div>
+                        <div class="resize-handle w"></div>
+                        <div class="resize-handle e"></div>
+                    </div>
+                </div>
+                <div class="empty-hint" id="empty-hint">
+                    <p>点击"导入图像"或拖拽文件到此处</p>
+                </div>
+            </div>
+            <div class="image-info" id="image-info"></div>
+        </div>
+
+        <!-- 右侧工具栏 -->
+        <div class="sidebar">
+            <!-- 裁切面板 -->
+            <div class="panel" id="panel-crop">
+                <div class="panel-header">
+                    <h3>图像裁切</h3>
+                    <button class="collapse-btn">-</button>
+                </div>
+                <div class="panel-content">
+                    <div class="tool-group">
+                        <label>
+                            <input type="checkbox" id="enable-crop"> 启用裁切
+                        </label>
+                    </div>
+                    <div class="tool-group">
+                        <label>X:</label>
+                        <input type="number" id="crop-x" value="0" min="0">
+                    </div>
+                    <div class="tool-group">
+                        <label>Y:</label>
+                        <input type="number" id="crop-y" value="0" min="0">
+                    </div>
+                    <div class="tool-group">
+                        <label>宽度:</label>
+                        <input type="number" id="crop-width" value="0" min="1">
+                    </div>
+                    <div class="tool-group">
+                        <label>高度:</label>
+                        <input type="number" id="crop-height" value="0" min="1">
+                    </div>
+                    <div class="tool-group">
+                        <button id="btn-apply-crop" class="btn full-width">应用裁切</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 去噪面板 -->
+            <div class="panel" id="panel-denoise">
+                <div class="panel-header">
+                    <h3>图像去噪</h3>
+                    <button class="collapse-btn">-</button>
+                </div>
+                <div class="panel-content">
+                    <div class="tool-group">
+                        <label>算法:</label>
+                        <select id="denoise-type">
+                            <option value="median">中值滤波</option>
+                            <option value="gaussian">高斯模糊</option>
+                            <option value="mean">均值滤波</option>
+                        </select>
+                    </div>
+                    <div class="tool-group">
+                        <label>强度:</label>
+                        <input type="range" id="denoise-strength" min="1" max="15" value="3" step="2">
+                        <span id="denoise-strength-val">3</span>
+                    </div>
+                    <div class="tool-group">
+                        <button id="btn-apply-denoise" class="btn full-width">应用去噪</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 批处理面板 -->
+            <div class="panel" id="panel-batch">
+                <div class="panel-header">
+                    <h3>批处理</h3>
+                    <button class="collapse-btn">-</button>
+                </div>
+                <div class="panel-content">
+                    <div class="tool-group">
+                        <button id="btn-batch-import" class="btn full-width">批量导入图像</button>
+                    </div>
+                    <div class="tool-group">
+                        <label>应用相同的裁切参数</label>
+                        <input type="checkbox" id="batch-same-crop">
+                    </div>
+                    <div class="tool-group">
+                        <label>应用相同的去噪参数</label>
+                        <input type="checkbox" id="batch-same-denoise">
+                    </div>
+                    <div class="batch-list" id="batch-list">
+                        <p class="empty-hint">未导入图像</p>
+                    </div>
+                    <div class="tool-group">
+                        <button id="btn-batch-process" class="btn full-width primary">开始批处理</button>
+                    </div>
+                    <div class="tool-group">
+                        <button id="btn-batch-export" class="btn full-width">导出全部</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 隐藏的文件输入 -->
+    <input type="file" id="file-input" accept="image/*" multiple hidden>
+    <input type="file" id="batch-file-input" accept="image/*" multiple hidden>
+
+    <script src="js/main.js"></script>
+    <script src="js/crop.js"></script>
+    <script src="js/denoise.js"></script>
+    <script src="js/batch.js"></script>
+</body>
+</html>
